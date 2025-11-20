@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Foodie Navbar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo"><img class="logo1" src="./image/logo1.jpg" alt=""></div>
+
+    <div class="nav-menu">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./menu.html">Menu</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search food, restaurants...">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </div>
+    
+    <div class="cart">
+      <i class="fa-solid fa-cart-plus"></i>
+    </div>
+
+    <div class="auth-buttons">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- New Section -->
+  <section class="hero-section">
+    <div class="left-content">
+      <h1>Welcome to  <br>Food India <br>Resturent</h1>
+      <p>Encompasses a wide variety of items, ranging from basic nutrients to specific foods and dietary practices. It's all about what you eat, drink, and how it impacts your body.Food is mainly composed of water, lipids, proteins, and carbohydrates. Minerals (e.g., salts) and organic substances (e.g., vitamins) can also be found in food. Plants, algae, and some microorganisms use photosynthesis to make some of their own nutrients.A healthy daily diet should include a variety of foods from all food groups, with a focus on fruits, vegetables, whole grains, and lean proteins. Aim for at least 5 servings of fruits and vegetables daily, incorporating a range of colors to ensure a wide variety of nutrients. Base meals on higher fiber</p>
+    </div>
+    <div class="right-content">
+      <img src="./image/f1.jpg" alt="Delicious Food" class="hero-image">
+    </div>
+  </section>
+
+  <button class="play-btn" onclick="playVideo()">▶️ Watch Video</button>
+
+<div class="video-container" id="videoBox">
+  <video controls id="myVideo">
+    <source src="./video/vide1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+<br><br>
+<!-- footer -->
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="./image/logo1.jpg" alt="Foodie Logo">
+      <p>Deliciousness jumping into the mouth since 2025 </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i>123 Food Street, Flavor Town, India</p>
+      <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+      <p><i class="fa-solid fa-envelope"></i>hello@foodieindia.com</p>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Food India. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+<script src="./demo.js"></script>
+</body>
+</html>

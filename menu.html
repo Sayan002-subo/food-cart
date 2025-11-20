@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f9f9f9;
+    }
+
+    /* Menu Section */
+    .menu-section {
+      padding: 60px 40px;
+      background-color: #fff8f0;
+      text-align: center;
+    }
+
+    .menu-section h2 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .tab-button {
+      padding: 10px 20px;
+      background-color: #eee;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .tab-button.active,
+    .tab-button:hover {
+      background-color: #ff4c4c;
+      color: white;
+    }
+
+    .menu-items {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .menu-category {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 50px;
+    }
+
+    .menu-category.active {
+      display: flex;
+    }
+
+    .menu-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      font-size: 1rem;
+      font-weight: 500;
+      min-width: 220px;
+      max-width: 300px;
+      transition: transform 0.3s ease;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .menu-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .menu-card .ruppes {
+      color: black;
+    }
+
+    .negative {
+      background-color: yellowgreen;
+      border: 1px solid white;
+      height: 25px;
+      width: 25px;
+      cursor: pointer;
+    }
+
+    .positive {
+      background-color: yellowgreen;
+      border: 1px solid white;
+      height: 25px;
+      width: 25px;
+      cursor: pointer;
+    }
+
+    /*  */
+
+    .cart-icon-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      color: #fff;
+      padding: 5px 10px;
+      position: relative;
+      background-color: gray;
+      border-radius: 20px;
+      margin: 5 20px;
+    }
+
+    .cart-icon-wrapper i {
+      font-size: 18px;
+    }
+
+    .cart-info {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<nav>
+  <div class="logo"><img class="logo1" src="./image/logo1.jpg" alt=""></div>
+
+  <div class="nav-menu">
+    <a href="./index.html">Home</a>
+    <a href="./about.html">About</a>
+    <a href="./menu.html">Menu</a>
+    <a href="#">Gallery</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search food, restaurants...">
+    <button type="submit"><i class="fas fa-search"></i></button>
+  </div>
+
+  <a href="./cart.html" class="cart-link" style="text-decoration: none; color: inherit;">
+    <div class="cart-icon-wrapper">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-info">
+        <span id="cart-items">0</span> items | ₹<span id="cart-total">0</span>
+      </span>
+    </div>
+  </a>
+
+  <div class="auth-buttons">
+    <a href="#">Login</a>
+    <a href="#">Sign Up</a>
+  </div>
+</nav>
+
+<body>
+  <section class="menu-section" id="menu">
+    <h2><i class="fa-solid fa-utensils"></i> Explore Our Menu</h2>
+
+    <div class="menu-tabs">
+      <button class="tab-button" onclick="showMenu('chinese', this)">Chinese</button>
+      <button class="tab-button" onclick="showMenu('bengali', this)">Bengali</button>
+      <button class="tab-button" onclick="showMenu('italian', this)">Italian</button>
+      <button class="tab-button" onclick="showMenu('north', this)">South Indian</button>
+      <button class="tab-button" onclick="showMenu('continental', this)">Continental</button>
+      <button class="tab-button" onclick="showMenu('dessert', this)">Dessert</button>
+      <button class="tab-button" onclick="showMenu('juice', this)">Juice</button>
+      <button class="tab-button" onclick="showMenu('mocktail', this)">Mocktail</button>
+    </div>
+
+    <div class="menu-items">
+      <!-- Chinese -->
+      <div class="menu-category active" id="chinese">
+        <div class="menu-card">
+          <img src="./image/c1.jpg" alt="Manchurian">
+          <p class="ruppes">₹549</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+
+
+          <h3>Manchurian</h3>
+          <p>Spicy deep-fried vegetable balls tossed in tangy Chinese gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c2.jpg" alt="Hakka Noodles">
+          <p class="ruppes">₹849</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+
+          <h3>Hakka Noodles</h3>
+          <p>Stir-fried noodles with veggies & sauces for a zesty delight.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹529</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹250</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹700</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/c3.jpg" alt="Chili Paneer">
+          <p class="ruppes">₹190</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Chili Paneer</h3>
+          <p>Paneer cubes in a fiery sauce with capsicum and onions.</p>
+        </div>
+      </div>
+
+      <!-- Bengali -->
+      <div class="menu-category" id="bengali">
+        <div class="menu-card">
+          <img src="./image/b1.jpg" alt="Fish Curry">
+          <p class="ruppes">₹349</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Fish Curry</h3>
+          <p>Traditional Bengali fish curry made with mustard seeds & spices.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b2.jpg" alt="Shorshe Ilish">
+          <p class="ruppes">₹209</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Shorshe Ilish</h3>
+          <p>Hilsa fish in rich mustard gravy — a Bengali classic!</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b3.jpg" alt="Misti Doi">
+          <p class="ruppes">₹1949</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b4.jpg" alt="Misti Doi">
+          <p class="ruppes">₹799</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b5.jpg" alt="Misti Doi">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b6.jpg" alt="Misti Doi">
+          <p class="ruppes">₹849</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b7.jpg" alt="Misti Doi">
+          <p class="ruppes">₹999</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b8.jpg" alt="Misti Doi">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b9.jpg" alt="Misti Doi">
+          <p class="ruppes">₹549</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b10.jpg" alt="Misti Doi">
+          <p class="ruppes">₹899</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b11.jpg" alt="Misti Doi">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b12.jpg" alt="Misti Doi">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b13.jpg" alt="Misti Doi">
+          <p class="ruppes">₹949</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b14.jpg" alt="Misti Doi">
+          <p class="ruppes">₹900</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b15.jpg" alt="Misti Doi">
+          <p class="ruppes">₹899</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b16.jpg" alt="Misti Doi">
+          <p class="ruppes">₹349</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b17.jpg" alt="Misti Doi">
+          <p class="ruppes">₹499</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/b7.jpg" alt="Misti Doi">
+          <p class="ruppes">₹900</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Misti Doi</h3>
+          <p>Sweetened baked yogurt, chilled and creamy dessert.</p>
+        </div>
+      </div>
+
+      <!-- Italian -->
+      <div class="menu-category" id="italian">
+        <div class="menu-card">
+          <img src="./image/i1.jpg" alt="Pasta Alfredo">
+          <p class="ruppes">₹649</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Pasta Alfredo</h3>
+          <p>Rich & creamy white sauce pasta with herbs and cheese.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i3.jpg" alt="Margherita Pizza">
+          <p class="ruppes">₹799</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Margherita Pizza</h3>
+          <p>Classic Italian pizza with mozzarella, basil & tomato sauce.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i4.jpg" alt="Risotto">
+          <p class="ruppes">₹909</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i5.jpg" alt="Risotto">
+          <p class="ruppes">₹1000</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i6.jpg" alt="Risotto">
+          <p class="ruppes">₹3050</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i7.jpg" alt="Risotto">
+          <p class="ruppes">₹699</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i8.jpg" alt="Risotto">
+          <p class="ruppes">₹9099</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i9.jpg" alt="Risotto">
+          <p class="ruppes">₹500</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i10.jpg" alt="Risotto">
+          <p class="ruppes">₹1005</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i11.jpg" alt="Risotto">
+          <p class="ruppes">₹1049</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i5.jpg" alt="Risotto">
+          <p class="ruppes">₹2049</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/i6.jpg" alt="Risotto">
+          <p class="ruppes">₹1490</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Risotto</h3>
+          <p>Creamy Arborio rice cooked with broth, cheese, and veggies.</p>
+        </div>
+      </div>
+
+      <!-- North Indian -->
+      <div class="menu-category" id="north">
+        <div class="menu-card">
+          <img src="./image/n1.jpg" alt="Butter Chicken">
+          <p class="ruppes">₹299</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Butter Chicken</h3>
+          <p>Rich tomato-based creamy chicken curry loved by all.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n2.jpg" alt="Paneer Tikka">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Paneer Tikka</h3>
+          <p>Spiced paneer grilled to perfection with onions and capsicum.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n3.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹299</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n4.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹599</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n5.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹299</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n6.jpeg" alt="Dal Makhani">
+          <p class="ruppes">₹300</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n7.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹399</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n9.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n10.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹488</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n2.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹250</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n5.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹199</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/n7.jpg" alt="Dal Makhani">
+          <p class="ruppes">₹179</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked black lentils in creamy, buttery gravy.</p>
+        </div>
+      </div>
+
+      <!-- Continental -->
+      <div class="menu-category" id="continental">
+        <div class="menu-card">
+          <img src="./image/co1.jpg" alt="Grilled Chicken">
+          <p class="ruppes">₹1409</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Grilled Chicken</h3>
+          <p>Juicy grilled chicken breast with herbs and spices.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co2.jpg" alt="Steak">
+          <p class="ruppes">₹1490</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Steak</h3>
+          <p>Classic beef steak grilled to your liking with sides.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co4.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹599</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co5.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹999</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co6.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹249</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co7.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹500</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co8.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹600</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co10.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹400</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co6.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹655</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co1.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹700</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co4.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹400</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/co8.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹849</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+      </div>
+
+      <!-- Dessert -->
+      <div class="menu-category" id="dessert">
+        <div class="menu-card">
+          <img src="./image/d1.jpg" alt="Grilled Chicken">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Grilled Chicken</h3>
+          <p>Juicy grilled chicken breast with herbs and spices.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d2.jpg" alt="Steak">
+          <p class="ruppes">₹100</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Steak</h3>
+          <p>Classic beef steak grilled to your liking with sides.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d3.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹300</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d4.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹240</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d5.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹210</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d6.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹350</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d7.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹400</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d8.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹500</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d9.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹1000</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d10.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹799</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d11.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/d1.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+      </div>
+
+      <!-- Juice -->
+
+      <div class="menu-category" id="juice">
+        <div class="menu-card">
+          <img src="./image/j1.jpg" alt="Grilled Chicken">
+          <p class="ruppes">₹180</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Grilled Chicken</h3>
+          <p>Juicy grilled chicken breast with herbs and spices.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j2.jpg" alt="Steak">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Steak</h3>
+          <p>Classic beef steak grilled to your liking with sides.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j3.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹300</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j4.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹299</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j5.png" alt="Caesar Salad">
+          <p class="ruppes">₹299</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j6.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹300</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j7.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹350</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j8.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j9.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹150</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j10.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹149</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j11.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹269</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/j12.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹249</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+      </div>
+
+      <!-- Mocktel -->
+
+      <div class="menu-category" id="mocktail">
+        <div class="menu-card">
+          <img src="./image/m1.jpg" alt="Grilled Chicken">
+          <p class="ruppes">₹229</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Grilled Chicken</h3>
+          <p>Juicy grilled chicken breast with herbs and spices.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m2.jpg" alt="Steak">
+          <p class="ruppes">₹149</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Steak</h3>
+          <p>Classic beef steak grilled to your liking with sides.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m3.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹449</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m4.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹399</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m5.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹200</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m6.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹149</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m7.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹169</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m8.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹230</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m9.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹240</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m10.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹179</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m11.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹199</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+        <div class="menu-card">
+          <img src="./image/m12.jpg" alt="Caesar Salad">
+          <p class="ruppes">₹149</p>
+          <div class="counter">
+            <button id="negative" class="negative">-</button>
+            <span id="count" class="count">0</span>
+            <button id="positive" class="positive">+</button>
+          </div>
+          <h3>Caesar Salad</h3>
+          <p>Fresh romaine, croutons, parmesan & creamy dressing.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="./image/logo1.jpg" alt="Foodie Logo">
+        <p>Deliciousness jumping into the mouth since 2025 </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-location-dot"></i>123 Food Street, Flavor Town, India</p>
+        <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa-solid fa-envelope"></i>hello@foodieindia.com</p>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Food India. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+
+  <script src="./demo.js"></script>
+</body>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        .about-random {
+  padding: 60px 40px;
+  background-color: #fffefc;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.about-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.food-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: center;
+}
+
+.food-card {
+  background-color: white;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 20px;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+}
+
+.food-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.food-card h4 {
+  margin: 12px 0 5px;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.food-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.about-img{
+    cursor: pointer;
+}
+
+/* Modal Image Viewer Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.close:hover {
+  color: #ff4c4c;
+}
+
+    </style>
+</head>
+
+<nav>
+    <div class="logo"><img class="logo1" src="./image/logo1.jpg" alt=""></div>
+
+    <div class="nav-menu">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./menu.html">Menu</a>
+      <a href="#">Gallery</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search food, restaurants...">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </div>
+    
+    <div class="cart">
+      <i class="fa-solid fa-cart-plus"></i>
+    </div>
+
+    <div class="auth-buttons">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
+    </div>
+  </nav>
+<body>
+    
+
+
+    <section class="about-random">
+        <h2 class="main-title">Our Global Food Mix</h2>
+        <p class="about-intro">From street-style Chinese to royal Bengali, creamy Italian to refreshing juices — explore a colorful mix of our best dishes, picked randomly just for you!</p>
+      
+        <div class="food-grid">
+      
+          <!-- 1 -->
+          <div class="food-card">
+            <img  onclick="demo1()" class="about-img" src="./image/c1.jpg" alt="Chili Chicken">
+            <h4>Chili Chicken (Chinese)</h4>
+            <p>Spicy fried chicken tossed in flavorful Indo-Chinese sauces.</p>
+          </div>
+      
+          <!-- 2 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/b1.jpg" alt="Misti Doi">
+            <h4>Misti Doi (Bengali)</h4>
+            <p>Sweetened yogurt dessert that melts in your mouth.</p>
+          </div>
+      
+          <!-- 3 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/co1.jpg" alt="Mango Juice">
+            <h4>Mango Juice</h4>
+            <p>Thick, sweet, and chilled — a tropical favorite in summer.</p>
+          </div>
+      
+          <!-- 4 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/d1.jpg" alt="Steak">
+            <h4>Grilled Steak (Continental)</h4>
+            <p>Juicy beef steak grilled and served with sautéed veggies.</p>
+          </div>
+      
+          <!-- 5 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/co2.jpg" alt="Margherita Pizza">
+            <h4>Margherita Pizza (Italian)</h4>
+            <p>Fresh mozzarella, basil & tomatoes on thin crust.</p>
+          </div>
+      
+          <!-- 6 -->
+          <div class="food-card">
+            <img  class="about-img" src="./image/b2.jpg" alt="Brownie">
+            <h4>Chocolate Brownie (Dessert)</h4>
+            <p>Warm gooey brownie topped with rich chocolate sauce.</p>
+          </div>
+      
+          <!-- 7 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/n1.jpg" alt="Butter Chicken">
+            <h4>Butter Chicken (North Indian)</h4>
+            <p>Creamy tomato gravy with soft, tender chicken.</p>
+          </div>
+      
+          <!-- 8 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/c3.jpg" alt="Pasta Alfredo">
+            <h4>Pasta Alfredo (Italian)</h4>
+            <p>Cheesy white sauce pasta with herbs and cream.</p>
+          </div>
+      
+          <!-- 9 -->
+          <div class="food-card">
+            <img src="./image/co4.jpg" alt="Orange Juice">
+            <h4>Orange Juice</h4>
+            <p>Freshly squeezed, loaded with Vitamin C!</p>
+          </div>
+      
+          <!-- 10 -->
+          <div class="food-card">
+            <img class="about-img" src="./image/n2.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+          <div class="food-card">
+            <img class="about-img" src="./image/co5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+
+          <div class="food-card">
+            <img class="about-img" src="./image/b4.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+
+          <div class="food-card">
+            <img class="about-img" src="./image/d1.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+
+          <div class="food-card">
+            <img class="about-img" src="./image/co5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+
+          <div class="food-card">
+            <img class="about-img" src="./image/c4.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+
+          <div class="food-card">
+            <img class="about-img" src="./image/n3.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/b5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/d5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/n6.jpeg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/co5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/i1.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/b6.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/co6.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/n6.jpeg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/i3.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/co8.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/b7.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/n9.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/i3.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/co8.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/d7.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/i4.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/n9.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/i5.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/b8.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+          <div class="food-card">
+            <img class="about-img" src="./image/d9.jpg" alt="Dal Makhani">
+            <h4>Dal Makhani (North Indian)</h4>
+            <p>Slow-cooked black lentils with butter and cream.</p>
+          </div>
+      
+        </div>
+      </section>
+      
+<!-- full size image -->
+      <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+      </div>
+
+
+      <footer class="site-footer">
+        <div class="footer-container">
+          <div class="footer-logo">
+            <img src="./image/logo1.jpg" alt="Foodie Logo">
+            <p>Deliciousness jumping into the mouth since 2025 </p>
+          </div>
+      
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Menu</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+      
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <p><i class="fa-solid fa-location-dot"></i>123 Food Street, Flavor Town, India</p>
+            <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fa-solid fa-envelope"></i>hello@foodieindia.com</p>
+          </div>
+      
+          <div class="footer-social">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+              <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Food India. All rights reserved.</p>
+        </div>
+      </footer>
+
+      <script src="./demo.js"></script>
+</body>
+</html>
